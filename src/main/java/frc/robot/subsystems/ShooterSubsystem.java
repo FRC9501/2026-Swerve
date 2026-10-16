@@ -99,9 +99,9 @@ public class ShooterSubsystem extends SubsystemBase {
     elevationMotionMagicConfigs = new MotionMagicConfigs();
 
     elevationMotorConfig.CurrentLimits.SupplyCurrentLimit = 20;
-    elevationMotorConfig.CurrentLimits.SupplyCurrentLimitEnable = true;
+    elevationMotorConfig.CurrentLimits.SupplyCurrentLimitEnable = false;
     elevationMotorConfig.CurrentLimits.StatorCurrentLimit = 80;
-    elevationMotorConfig.CurrentLimits.StatorCurrentLimitEnable = true;;
+    elevationMotorConfig.CurrentLimits.StatorCurrentLimitEnable = false;
     elevationMotorConfig.MotorOutput.Inverted = InvertedValue.Clockwise_Positive;
     elevationMotorConfig.MotorOutput.NeutralMode = NeutralModeValue.Coast;
     elevationMotorConfig.Slot1.GravityType = GravityTypeValue.Elevator_Static;
@@ -114,6 +114,7 @@ public class ShooterSubsystem extends SubsystemBase {
     elevationMotorConfig.Feedback.FeedbackRemoteSensorID = elevationCANcoder.getDeviceID();
     elevationMotorConfig.Feedback.FeedbackSensorSource = FeedbackSensorSourceValue.RemoteCANcoder;
     elevationMotorConfig.Feedback.SensorToMechanismRatio = 0.0416;
+    elevationMotor.getConfigurator().apply(elevationMotorConfig);
 
     elevationMotionMagicConfigs.MotionMagicCruiseVelocity = 100;
     elevationMotionMagicConfigs.MotionMagicAcceleration = 200;
@@ -170,6 +171,11 @@ public class ShooterSubsystem extends SubsystemBase {
     // shooterRightSpeed = 5000;
   }
 
+  public void setShooter() {
+    shooterLeftSpeed = 3000.0;
+    shooterRightSpeed = 3000.0;
+  }
+
   public void stop_Shooter(){
     shooterLeftSpeed = 0;
     shooterRightSpeed = 0;
@@ -192,8 +198,9 @@ public class ShooterSubsystem extends SubsystemBase {
     // elevationSetpoint = 25;
   }
 
-  public void set12345(){
-    elevationSetpoint = 35;
+  public void setHood(){
+    elevationSetpoint = 28.5;
+    elevationMotor.setControl(elevationRequest.withPosition(elevationSetpoint).withSlot(1));
   }
 
   public void resetElevationPosition(){

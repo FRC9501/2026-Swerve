@@ -43,7 +43,7 @@ public class VisionSubsystem extends SubsystemBase {
   private boolean currentHasTarget = false;
 
   public VisionSubsystem() {
-    leftCam = new PhotonCamera("limelight_Left");
+    leftCam = new PhotonCamera("limelight-Left");
     rightCam = new PhotonCamera("limelight-Right");
 
     left_CamtoRobot = new Transform3d(
@@ -73,7 +73,7 @@ public class VisionSubsystem extends SubsystemBase {
   private void addIfValid(PhotonCamera camera, PhotonPoseEstimator estimator,SwerveDrivePoseEstimator poseEstimator) {
     var result = camera.getLatestResult();
     if (!result.hasTargets()) return;
-    if(result.getBestTarget().area < 0.35) return;
+    if(result.getBestTarget().area < 0.32) return;
     estimator.update(result).ifPresent(visionPose -> { 
         // if (visionPose.targetsUsed.size() < 2) return;
         poseEstimator.addVisionMeasurement(

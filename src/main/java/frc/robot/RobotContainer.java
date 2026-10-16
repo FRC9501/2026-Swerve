@@ -8,6 +8,7 @@ import frc.robot.Constants.OperatorConstants;
 import frc.robot.commands.IntakeFuel;
 import frc.robot.commands.IntakeRetake;
 import frc.robot.commands.ManualDrive;
+import frc.robot.commands.PlayFuel;
 import frc.robot.commands.PoopFuel;
 import frc.robot.commands.ShootFuel;
 import frc.robot.commands.AutoCommand.AutoAimHub;
@@ -95,7 +96,8 @@ public class RobotContainer {
     BooleanSupplier ifPushFunc = ()-> driverController.getHID().getYButton();
 
     driverController.leftTrigger(0.5).whileTrue(new IntakeFuel(m_IntakeSubsystem, m_ConveyorSubsystem));
-    driverController.rightTrigger(0.5).whileTrue(new ShootFuel(m_SwerveSubsystem, m_ConveyorSubsystem, m_ShooterSubsystem, m_IntakeSubsystem, xSpeedFunc, ySpeedFunc, ifPushFunc));
+    // driverController.rightTrigger(0.5).whileTrue(new ShootFuel(m_SwerveSubsystem, m_ConveyorSubsystem, m_ShooterSubsystem, m_IntakeSubsystem, xSpeedFunc, ySpeedFunc, ifPushFunc));
+    driverController.rightTrigger(0.5).whileTrue(new PlayFuel(m_IntakeSubsystem, m_ShooterSubsystem, m_ConveyorSubsystem, ifPushFunc));
     driverController.leftBumper().whileTrue(new IntakeRetake(m_IntakeSubsystem));
     driverController.rightBumper().whileTrue(new PoopFuel(m_IntakeSubsystem, m_ConveyorSubsystem));
 

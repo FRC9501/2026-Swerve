@@ -75,7 +75,7 @@ public class ShootFuel extends Command {
         m_SwerveSubsystem.aimHubRotation();
       }else {
         needAim = false;
-        m_SwerveSubsystem.stopWithX();
+        m_SwerveSubsystem.stop();
       }
       m_ShooterSubsystem.shoot_Shooter();
       m_ShooterSubsystem.setAngleOfElevation();
