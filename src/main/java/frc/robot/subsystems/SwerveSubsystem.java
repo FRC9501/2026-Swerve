@@ -23,7 +23,6 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants;
 import frc.robot.Constants.FieldConstants;
-import frc.robot.Constants.LEDConstants;
 import frc.robot.Constants.SwerveConstants;
 
 public class SwerveSubsystem extends SubsystemBase {
@@ -299,13 +298,6 @@ public class SwerveSubsystem extends SubsystemBase {
       getRotation(),
       getModulesPosition()
     );
-
-    if(outOfAllianceZone()){
-      LEDConstants.outAlliance = true;
-    }else{
-      LEDConstants.outAlliance = false;
-    }
-    //判斷有沒有超出聯盟線然後換燈
 
     m_VisionSubsystem.updateVision(poseEstimator);
     m_VisionSubsystem.setRobotPose(poseEstimator.getEstimatedPosition());

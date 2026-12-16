@@ -22,7 +22,6 @@ import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import frc.robot.Constants.FieldConstants;
-import frc.robot.Constants.LEDConstants;
 import frc.robot.Constants.VisionConstants;
 
 public class VisionSubsystem extends SubsystemBase {
@@ -140,13 +139,6 @@ public class VisionSubsystem extends SubsystemBase {
   public void periodic() {
     // This method will be called once per scheduler run
     currentHasTarget = leftHasTarget() || rightHasTarget();
-    LEDConstants.hasTarget = currentHasTarget;
-    if(currentHasTarget && !lastHasTarget){
-      LEDConstants.ledFlag = true;
-    }
-    else if(!currentHasTarget && lastHasTarget){
-      LEDConstants.ledFlag = true;
-    }
     lastHasTarget = currentHasTarget;
     SmartDashboard.putBoolean("Vision/LeftHasTarget", leftHasTarget());
     SmartDashboard.putBoolean("Vision/rightHasTarget", rightHasTarget());

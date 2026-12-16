@@ -5,26 +5,12 @@
 package frc.robot;
 
 import frc.robot.Constants.OperatorConstants;
-import frc.robot.commands.IntakeFuel;
-import frc.robot.commands.IntakeRetake;
 import frc.robot.commands.ManualDrive;
-import frc.robot.commands.PlayFuel;
-import frc.robot.commands.PoopFuel;
-import frc.robot.commands.ShootFuel;
-import frc.robot.commands.AutoCommand.AutoAimHub;
-import frc.robot.commands.AutoCommand.AutoPushShooter;
-import frc.robot.commands.AutoCommand.IntakeOut;
-import frc.robot.subsystems.ConveyorSubsystem;
-import frc.robot.subsystems.IntakeSubsystem;
-import frc.robot.subsystems.LEDSubsystem;
-import frc.robot.subsystems.ShooterSubsystem;
 import frc.robot.subsystems.SwerveSubsystem;
 import frc.robot.subsystems.VisionSubsystem;
 
-import java.util.function.BooleanSupplier;
 import java.util.function.DoubleSupplier;
 import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.auto.NamedCommands;
 
 import edu.wpi.first.wpilibj.GenericHID.RumbleType;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
@@ -45,23 +31,16 @@ public class RobotContainer {
   private final VisionSubsystem m_VisionSubsystem = new VisionSubsystem();
   private final SwerveSubsystem m_SwerveSubsystem = new SwerveSubsystem(m_VisionSubsystem);
   // private final ClimbSubsystem m_ClimbSubsystem = new ClimbSubsystem();
-  private final ConveyorSubsystem m_ConveyorSubsystem = new ConveyorSubsystem();
-  private final IntakeSubsystem m_IntakeSubsystem = new IntakeSubsystem();
-  private final ShooterSubsystem m_ShooterSubsystem = new ShooterSubsystem(m_VisionSubsystem);
-  private final LEDSubsystem m_LedSubsystem = new LEDSubsystem();
 
   private final CommandXboxController driverController = new CommandXboxController(OperatorConstants.kDriverControllerPort);
-  private final CommandXboxController fixController = new CommandXboxController(1);
 
   private final SendableChooser<Command> autoChooser;
 
   public RobotContainer() {
     // Configure the trigger bindings
-    NamedCommands.registerCommand("IntakeOut", new IntakeOut(m_IntakeSubsystem, m_ShooterSubsystem));
-    NamedCommands.registerCommand("AimHubShoot", new AutoAimHub(m_SwerveSubsystem, m_ConveyorSubsystem, m_IntakeSubsystem, m_ShooterSubsystem).withTimeout(3));
-    NamedCommands.registerCommand("PushShoot", new AutoPushShooter(m_SwerveSubsystem, m_IntakeSubsystem, m_ShooterSubsystem, m_ConveyorSubsystem));
     autoChooser = AutoBuilder.buildAutoChooser();
     SmartDashboard.putData("AutoChooser", autoChooser);
+    SmartDashboard.putBoolean("NeedAim",true);
     configureBindings();
 }
 
@@ -93,15 +72,8 @@ public class RobotContainer {
     m_SwerveSubsystem.setDefaultCommand(new ManualDrive(m_SwerveSubsystem, xSpeedFunc, ySpeedFunc, zSpeedFunc));
     driverController.x().whileTrue(Commands.runOnce(() -> m_SwerveSubsystem.resetGyro()));
 
-    BooleanSupplier ifPushFunc = ()-> driverController.getHID().getYButton();
 
-    driverController.leftTrigger(0.5).whileTrue(new IntakeFuel(m_IntakeSubsystem, m_ConveyorSubsystem));
-    // driverController.rightTrigger(0.5).whileTrue(new ShootFuel(m_SwerveSubsystem, m_ConveyorSubsystem, m_ShooterSubsystem, m_IntakeSubsystem, xSpeedFunc, ySpeedFunc, ifPushFunc));
-    driverController.rightTrigger(0.5).whileTrue(new PlayFuel(m_IntakeSubsystem, m_ShooterSubsystem, m_ConveyorSubsystem, ifPushFunc));
-    driverController.leftBumper().whileTrue(new IntakeRetake(m_IntakeSubsystem));
-    driverController.rightBumper().whileTrue(new PoopFuel(m_IntakeSubsystem, m_ConveyorSubsystem));
 
-    fixController.x().whileTrue(Commands.runOnce(() -> m_IntakeSubsystem.resetGearPosition(), m_IntakeSubsystem).ignoringDisable(true));
   }
 
   /**

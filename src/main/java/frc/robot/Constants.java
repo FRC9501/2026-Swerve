@@ -21,7 +21,6 @@ public final class Constants {
   public static class OperatorConstants {
     public static final double kJoystickDeadBand = 0.1;
     public static final int kDriverControllerPort = 0;
-    public static final int kOperatorControllerPort = 1;
   }
 
   public static double setMaxOutput(double output, double maxOutput){
@@ -120,42 +119,6 @@ public final class Constants {
     );
   }
 
-  public static class ShooterConstants {
-    public static final int indexerMotor_ID = 12;
-    public static final int shooterLeftMotor_ID = 14;
-    public static final int shooterRightMotor_ID = 13;
-    public static final int elevation_ID = 15;
-    public static final int elevationCANcoder_ID = 46;
-    public static final double elevationOffset = 0;
-
-    public static final double indexerTargetSpeed = 3600;
-    public static final double indexerSpeedError = 1500;
-    public static final double shooterTargetSpeed = 0;
-    public static final double shooterSpeedError = 300;
-
-    public static final double indexer_kS = 0.25;
-    public static final double indexer_kV = 0.09601;
-
-    public static final double shooterLeft_kS = 0.064349;
-    public static final double shooterLeft_kV = 0.0018002;
-
-    public static final double shooterRight_kS = 0.050593;
-    public static final double shooterRight_kV = 0.0018015;
-
-    public static final double elevation_kP = 0.8;
-    public static final double elevation_kI = 0;
-    public static final double elevation_kD = 0;
-    public static final double elevation_kS = 0;
-    public static final double elevation_kG = 0;
-    public static final double elevation_kV = 0;
-
-    public static final double elevationAcceptError = 0.4;
-    public static final double hoodMaxAngle = 37;
-    public static final double hoodMinAngle = 0;
-    public static final double flyWheelMaxSpeed = 6500.0;
-    public static final double flyWheelMinSpeed = 0.0;
-  }
-
   public static class ShooterListConstants{
     public static final InterpolatingDoubleTreeMap flyWheelSpeedMap_HUB = new InterpolatingDoubleTreeMap();
     public static final InterpolatingDoubleTreeMap flyWheelSpeedMap_Home = new InterpolatingDoubleTreeMap();
@@ -165,108 +128,37 @@ public final class Constants {
     static{
       //HUB
       //Distance, Speed
-      // flyWheelSpeedMap_HUB.put(0.8746695103103179, 3750.0);
-      // flyWheelSpeedMap_HUB.put(1.631502208517773, 3800.0);
-      // flyWheelSpeedMap_HUB.put(1.9710232930686815, 3900.0);
-      // flyWheelSpeedMap_HUB.put(2.476387362270586, 4000.0);
-      // flyWheelSpeedMap_HUB.put(2.4936686397440258, 4100.0);
-      // flyWheelSpeedMap_HUB.put(2.763841884016982, 4490.0);
-      // flyWheelSpeedMap_HUB.put(3.1597221213000943, 4500.0);
-      // flyWheelSpeedMap_HUB.put(3.608110674190937, 4850.0);
-      // flyWheelSpeedMap_HUB.put(5.002913551545545, 4950.0);
-      flyWheelSpeedMap_HUB.put(1.9414214277984263, 2750.0);
-      flyWheelSpeedMap_HUB.put(2.018971096820442, 2800.0);
-      flyWheelSpeedMap_HUB.put(2.08951210772765, 2800.0);
-      flyWheelSpeedMap_HUB.put(2.2702067899043805, 2875.0);
-      flyWheelSpeedMap_HUB.put(3.030902915153821, 2950.0);
-      flyWheelSpeedMap_HUB.put(3.424169116586784, 3180.0);
-      flyWheelSpeedMap_HUB.put(3.594197425178388, 3200.0);
-      flyWheelSpeedMap_HUB.put(3.979347351199519, 3350.0);
-      flyWheelSpeedMap_HUB.put(4.446972995302732, 3500.0);
-      
+      flyWheelSpeedMap_HUB.put(0.0, 0.0);
       //Distance, Angle
-      // hoodAngleMap_HUB.put(0.8746695103103179, 11.0);
-      // hoodAngleMap_HUB.put(1.9710232930686815, 15.0);
-      // hoodAngleMap_HUB.put(2.476387362270586, 17.0);
-      // hoodAngleMap_HUB.put(2.763841884016982, 17.1);
-      // hoodAngleMap_HUB.put(2.7890986188717557, 17.4);
-      // hoodAngleMap_HUB.put(3.1597221213000943, 18.0);
-      // hoodAngleMap_HUB.put(3.3367156248672476, 18.5);
-      // hoodAngleMap_HUB.put(3.608110674190937, 20.0);
-      // hoodAngleMap_HUB.put(5.002913551545545, 29.0);
-      hoodAngleMap_HUB.put(1.9414214277984263, 15.0);
-      hoodAngleMap_HUB.put(2.018971096820442, 17.0);
-      hoodAngleMap_HUB.put(2.08951210772765, 27.0);
-      hoodAngleMap_HUB.put(2.2702067899043805, 27.2);
-      hoodAngleMap_HUB.put(3.030902915153821, 28.5);
-      hoodAngleMap_HUB.put(3.424169116586784, 28.8);
-      hoodAngleMap_HUB.put(3.594197425178388, 29.0);
-      hoodAngleMap_HUB.put(3.979347351199519, 29.5);
-      hoodAngleMap_HUB.put(4.446972995302732, 30.8);
+      hoodAngleMap_HUB.put(0.0, 0.0);
       
 
       //Home
       //Distance, Speed
-      flyWheelSpeedMap_Home.put(4.484607096716331, 3000.0);
-      flyWheelSpeedMap_Home.put(7.030488583505097, 3500.0);
-      flyWheelSpeedMap_Home.put(8.195414687024375, 4000.0);
+      flyWheelSpeedMap_Home.put(0.0, 0.0);
       //Distance, Angle
-      hoodAngleMap_Home.put(4.484607096716331, 30.0);
-      hoodAngleMap_Home.put(7.030488583505097, 30.0);
-      hoodAngleMap_Home.put(8.195414687024375, 36.0);
+      hoodAngleMap_Home.put(0.0, 0.0);
     }
 
-    //Speed
-    public static double getSpeed_HUB(double distance){
-      return Math.min(ShooterConstants.flyWheelMaxSpeed, Math.max(flyWheelSpeedMap_HUB.get(distance), ShooterConstants.flyWheelMinSpeed));
-    }
+  }
 
-    public static double getSpeed_Home(double distance){
-      return Math.min(ShooterConstants.flyWheelMaxSpeed, Math.max(flyWheelSpeedMap_Home.get(distance), ShooterConstants.flyWheelMinSpeed));
-    }
-
-    //Hood
-    public static double getHoodAngle_HUB(double distance){
-      return Math.min(ShooterConstants.hoodMaxAngle, Math.max(hoodAngleMap_HUB.get(distance), ShooterConstants.hoodMinAngle));
-    }
-
-    public static double getHoodAngle_Home(double distance){
-      return Math.min(ShooterConstants.hoodMaxAngle, Math.max(hoodAngleMap_Home.get(distance), ShooterConstants.hoodMinAngle));
-
-    }
+  public static class ShooterConstants{
+    public static final double indexer_kAcceleration = 500.0;
+    public static final double indexer_kJerk = 1200.0;
   }
 
   public static class ConveyorConstants{
-    public static final int conveyorMotor_ID = 20;
-
-    public static final double conveyorTargetSpeed = 80;
-    public static final double conveyorPoopSpeed = -80;
-
-    public static final double conveyor_kS = 0;
-    public static final double conveyor_kV = 0;
+    public static final double conveyor_kAcceleration = 500.0;
+    public static final double conveyor_kJerk = 1200.0;
   }
 
   public static class IntakeConstants {
-    public static final int gearMotor_ID = 9;
-    public static final int wheelMotor_ID = 10;
-    
-    public static final double gear_kP = 1.7;
-    public static final double gear_kI = 0;
-    public static final double gear_kD = 0;
-    public static final double gear_kS = 1.2;
-    public static final double gear_kG = 0;
-    public static final double gear_kV = 0;
+    public static final double rack_kCuriseVelocity = 46.0;
+    public static final double rack_kAcceleration = 148.0;
+    public static final double rack_kJerk = 900.0;
 
-    public static final double primitivePosition = 0;
-    public static final double intakeFuelPosition = 25.2;
-    public static final double pushFuelPosition = 8;
-
-    public static final double gearAcceptError = 0.3;
-    
-    public static final double wheel_kS = 0.24967;
-    public static final double wheel_kV = 0.093748;
-
-    public static final double wheelTargetSpeed = 0;
+    public static final double wheel_kAcceleration = 500.0;
+    public static final double wheel_kJerk = 1200.0;
   }
 
   public static class VisionConstants{
@@ -297,18 +189,5 @@ public final class Constants {
     public static final double allianceZone_TranslationX_Blue = Units.inchesToMeters(159.91);
     public static final double allianceZone_TranslationX_Red = Units.inchesToMeters(491.31);
     public static final double degreeError = -6;
-  }
-
-  public static class LEDConstants{
-    public static final int candle_ID = 56;
-    public static final int ledNumber = 27;
-    public static boolean outAlliance = false;
-    public static boolean hasTarget = false;
-    public static boolean isEnable = false;
-    public static boolean shootHome = false;
-    public static boolean shootHUB = false;
-    public static boolean intake = false;
-    public static boolean ledFlag = false;
-
   }
 }

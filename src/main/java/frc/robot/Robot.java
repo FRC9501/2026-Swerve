@@ -10,7 +10,6 @@ import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
-import frc.robot.Constants.LEDConstants;
 
 /**
  * The methods in this class are called automatically corresponding to each mode, as described in
@@ -22,7 +21,6 @@ public class Robot extends TimedRobot {
 
   private final RobotContainer m_robotContainer;
   private String shift = "null";
-  private String ledShift = "null";
   private double nowTime;
   private String specialMessage = "null";
 
@@ -114,17 +112,6 @@ public class Robot extends TimedRobot {
         }
       }
     }
-    if(ledShift != shift) {
-      if (shift == "TransionShift" || shift == "Shift 1" || shift == "Shift 3") {
-        LEDConstants.outAlliance = true;
-        LEDConstants.shootHUB = false;
-        LEDConstants.ledFlag = true;
-      }else {
-        LEDConstants.outAlliance = false;
-        LEDConstants.shootHUB = true;
-        LEDConstants.ledFlag = true;
-      }
-    }
     SmartDashboard.putString("GameSpecialMessage", specialMessage);
     SmartDashboard.putNumber("MatchTime", DriverStation.getMatchTime());
     SmartDashboard.putNumber("ShiftTime", nowTime);
@@ -136,8 +123,6 @@ public class Robot extends TimedRobot {
   @Override
   public void disabledInit() {
     specialMessage = DriverStation.getGameSpecificMessage();
-    LEDConstants.ledFlag = true;
-    LEDConstants.isEnable = false;
   }
 
   @Override
@@ -146,8 +131,6 @@ public class Robot extends TimedRobot {
   /** This autonomous runs the autonomous command selected by your {@link RobotContainer} class. */
   @Override
   public void autonomousInit() {
-    LEDConstants.ledFlag = true;
-    LEDConstants.isEnable = true;
     m_autonomousCommand = m_robotContainer.getAutonomousCommand();
 
     // schedule the autonomous command (example)
@@ -166,8 +149,6 @@ public class Robot extends TimedRobot {
     // teleop starts running. If you want the autonomous to
     // continue until interrupted by another command, remove
     // this line or comment it out.
-    LEDConstants.ledFlag = true;
-    LEDConstants.isEnable = true;
     specialMessage = DriverStation.getGameSpecificMessage();
     if (m_autonomousCommand != null) {
       m_autonomousCommand.cancel();
